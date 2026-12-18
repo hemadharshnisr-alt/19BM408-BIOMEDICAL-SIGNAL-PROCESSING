@@ -44,9 +44,44 @@ x(n)=a^n sin⁡(ωn)
 6.	Stop the program
 
 # MATLAB CODE:
+~~~
+clc;
+clear;
+n = -10:10; % Time index
+7
+% Impulse signal
+impulse = (n == 0);
+% Unit Step signal
+unit_step = (n >= 0);
+% Unit Ramp signal
+unit_ramp = n .* (n >= 0);
+% Sinusoidal signal
+sinusoid = sin(0.2 * pi * n);
+% Plotting
+figure;
+subplot(2,2,1);
+stem(n, impulse, 'filled');
+title('Impulse Signal');
+xlabel('n'); ylabel('δ[n]'); grid on;
+subplot(2,2,2);
+stem(n, unit_step, 'filled');
+title('Unit Step Signal');
+xlabel('n'); ylabel('u[n]'); grid on;
+subplot(2,2,3);
+stem(n, unit_ramp, 'filled');
+title('Unit Ramp Signal');
+xlabel('n'); ylabel('r[n]'); grid on;
+8
+subplot(2,2,4);
+stem(n, sinusoid, 'filled');
+title('Sinusoidal Signal');
+xlabel('n'); ylabel('sin(0.2πn)'); grid on;
+~~~
 
 
 # OUTPUT GRAPH:
+<img width="627" height="217" alt="image" src="https://github.com/user-attachments/assets/50c48fd2-9abd-4658-8b88-a7fda5e929c3" />
+
 
 # Result :
 Thus, standard discrete-time signals were successfully generated and plotted using MATLAB.
